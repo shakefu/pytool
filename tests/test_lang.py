@@ -135,6 +135,30 @@ def test_namespace_empty():
     assert ns.as_dict() == {}
 
 
+def test_namespace_comparison():
+    assert pytool.lang.Namespace() == pytool.lang.Namespace()
+    left = pytool.lang.Namespace({"name": "Ada", "contact.city": "Leeds"})
+    right = pytool.lang.Namespace({"contact": {"city": "Leeds"}, "name": "Ada"})
+    assert left == right
+    assert left != left.as_dict()
+
+    right.contact.city = "York"
+    assert left != right
+    assert left.contact.city == "Leeds"
+
+
+def test_namespace_comparison_inside_lists():
+    left = pytool.lang.Namespace()
+    right = pytool.lang.Namespace()
+    left.entries = [pytool.lang.Namespace({"item": 1})]
+    right.entries = [pytool.lang.Namespace({"item": 1})]
+    assert left == right
+
+    left.entries[0].extra = True
+    assert left != right
+    assert "extra" not in right.entries[0].__dict__
+
+
 def test_namespace_flat():
     ns = pytool.lang.Namespace()
     ns.foo = "foo"
