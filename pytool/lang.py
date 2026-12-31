@@ -450,6 +450,11 @@ class Namespace(object):
         setattr(self, name, new_space)
         return new_space
 
+    def __eq__(self, other):
+        if not isinstance(other, Namespace):
+            return NotImplemented
+        return self.__dict__ == other.__dict__
+
     def __iter__(self):
         return self.iteritems()
 
